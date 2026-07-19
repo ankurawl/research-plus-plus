@@ -23,7 +23,7 @@ class TestSearchRouting(unittest.TestCase):
             mock_brave.return_value = [{"title": "Brave result", "url": "https://brave.com", "description": "Brave search"}]
             import asyncio
             results = asyncio.run(manager.search("test query"))
-            mock_brave.assert_called_once_with("test query")
+            mock_brave.assert_called_once_with("test query", fallback_to_mock=False)
             self.assertEqual(results[0]["title"], "Brave result")
 
     def test_routing_tavily(self):
@@ -41,7 +41,7 @@ class TestSearchRouting(unittest.TestCase):
             mock_tavily.return_value = [{"title": "Tavily result", "url": "https://tavily.com", "description": "Tavily search"}]
             import asyncio
             results = asyncio.run(manager.search("test query"))
-            mock_tavily.assert_called_once_with("test query")
+            mock_tavily.assert_called_once_with("test query", fallback_to_mock=False)
             self.assertEqual(results[0]["title"], "Tavily result")
 
     @patch("httpx.AsyncClient.post")
@@ -101,6 +101,32 @@ class TestSearchRouting(unittest.TestCase):
             results = asyncio.run(manager.tavily_search("test query"))
             self.assertEqual(len(results), 1)
             self.assertEqual(results[0]["title"], "Fallback Result")
+
+    def test_fallback_from_brave_to_tavily(self):
+        # Settings with brave as provider
+        settings = {
+            "search": {
+                "provider": "brave"
+            }
+        }
+        manager = McpClientManager(settings)
+
+        # Mock _run_provider_search to return None for brave, but list for tavily
+        async def mock_run_provider_search(provider, query):
+            if provider == "brave":
+                return None
+            elif provider == "tavily":
+                return [{"title": "Tavily Fallback Result", "url": "https://tavily.com", "description": "Tavily description"}]
+            return None
+
+        with patch.object(manager, '_run_provider_search', side_effect=mock_run_provider_search) as mock_run:
+            import asyncio
+            results = asyncio.run(manager.search("test query"))
+            
+            # Check that it tried brave first, then fell back to tavily
+            mock_run.assert_any_call("brave", "test query")
+            mock_run.assert_any_call("tavily", "test query")
+            self.assertEqual(results[0]["title"], "Tavily Fallback Result")
 
 if __name__ == "__main__":
     unittest.main()
