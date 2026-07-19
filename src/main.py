@@ -1,6 +1,11 @@
 import argparse
 import asyncio
 import sys
+from dotenv import load_dotenv
+
+# Load environment variables from .env file if it exists
+load_dotenv()
+
 from src.pipeline import PipelineRunner
 
 def main():

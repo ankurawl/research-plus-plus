@@ -4,3 +4,4 @@ beautifulsoup4
 pyyaml
 httpx
 pytest
+python-dotenv
