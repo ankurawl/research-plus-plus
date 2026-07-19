@@ -1,0 +1,32 @@
+# Python Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python caching & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest and testing cache
+.pytest_cache/
+.cache/
+cache/
+
+# Local configuration and keys
+config/
+keys/
+.env
+.env.*
+
+# Generated outputs
+output/
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store
+
+# Log files
+*.log

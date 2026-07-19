@@ -1,0 +1,6 @@
+google-antigravity
+mcp
+beautifulsoup4
+pyyaml
+httpx
+pytest
