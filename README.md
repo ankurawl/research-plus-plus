@@ -104,6 +104,7 @@ You can supply credentials by setting the following environment variables or con
 | Variable Name | Purpose | How to Get |
 |---|---|---|
 | `BRAVE_API_KEY` | Enable Brave web search | [Brave Search API Portal](https://brave.com/search/api/) |
+| `TAVILY_API_KEY` | Enable Tavily web search | [Tavily Search API Portal](https://tavily.com/) |
 | `JINA_API_KEY` | Extract full webpage markdown content | [Jina Reader API Portal](https://jina.ai/) (Free tier available) |
 | `FRED_API_KEY` | Access Federal Reserve Economic Data | [FRED API Portal](https://fred.stlouisfed.org/legal/api.html) |
 | `RESEARCH_OUTPUT_DIR` | Override the default output folder | N/A (Specify folder path) |

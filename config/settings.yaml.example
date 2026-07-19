@@ -7,6 +7,10 @@ output:
   # If the RESEARCH_OUTPUT_DIR environment variable is set, it will override this value.
   directory: "output"
 
+search:
+  provider: "brave" # Options: "brave", "tavily"
+  # TAVILY_API_KEY environment variable provides the key (register at https://tavily.com)
+
 mcp_servers:
   brave_search:
     enabled: true

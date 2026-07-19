@@ -60,7 +60,7 @@ class ProponentAgent(BaseAgent):
         urls_to_fetch = []
         for q in queries:
             run_logger.info(agent_name, f"Searching for query: {q}")
-            results = await mcp_client.brave_search(q)
+            results = await mcp_client.search(q)
             for r in results:
                 url = r.get("url")
                 if url and url not in [u["url"] for u in urls_to_fetch]:
