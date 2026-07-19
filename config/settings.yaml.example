@@ -1,0 +1,27 @@
+budget:
+  global_token_limit: 250000
+
+output:
+  # The base directory where research dossiers and logs will be saved.
+  # Can be a relative path (e.g. "output") or an absolute path.
+  # If the RESEARCH_OUTPUT_DIR environment variable is set, it will override this value.
+  directory: "output"
+
+mcp_servers:
+  brave_search:
+    enabled: true
+    # BRAVE_API_KEY environment variable provides the key (register at https://brave.com/search/api/)
+  fred:
+    enabled: false
+    # FRED_API_KEY environment variable provides the key (register at https://fred.stlouisfed.org/legal/api.html)
+  yahoo_finance:
+    enabled: false
+
+reader_api:
+  provider: "jina"
+  # JINA_API_KEY environment variable provides the key (free tier available at https://jina.ai)
+  # Without it, the pipeline falls back to search snippets only (degraded quality)
+
+cache:
+  enabled: true
+  directory: "cache/"

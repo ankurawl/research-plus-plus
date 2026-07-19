@@ -15,7 +15,7 @@ __pycache__/
 cache/
 
 # Local configuration and keys
-config/
+config/settings.yaml
 keys/
 .env
 .env.*
