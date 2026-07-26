@@ -37,7 +37,8 @@ class WriterAgent(BaseAgent):
         run_logger.start_stage(agent_name)
         
         plan = claim_store.data.get("research_plan", {})
-        claims = claim_store.data.get("claims", [])
+        claims = claim_store.get_active_claims()
+        core_thesis = claim_store.data.get("core_thesis") or plan.get("thesis", "")
         inaccessible = claim_store.data.get("inaccessible_sources", [])
         
         total_tokens_in = 0
@@ -46,6 +47,7 @@ class WriterAgent(BaseAgent):
         # 1. Generate detailed_report.md
         run_logger.info(agent_name, "Generating detailed_report.md")
         self.config.system_instructions = self.report_template.format(
+            core_thesis=core_thesis,
             research_plan=plan,
             claims=claims,
             inaccessible_sources=inaccessible
@@ -64,6 +66,7 @@ class WriterAgent(BaseAgent):
         # 2. Generate blogpost.md
         run_logger.info(agent_name, "Generating blogpost.md")
         self.config.system_instructions = self.blog_template.format(
+            core_thesis=core_thesis,
             research_plan=plan,
             claims=claims,
             writing_style=self.writing_style
@@ -82,6 +85,7 @@ class WriterAgent(BaseAgent):
         # 3. Generate linkedin_post.md
         run_logger.info(agent_name, "Generating linkedin_post.md")
         self.config.system_instructions = self.linkedin_template.format(
+            core_thesis=core_thesis,
             research_plan=plan,
             claims=claims,
             writing_style=self.writing_style
@@ -109,7 +113,8 @@ class WriterAgent(BaseAgent):
         run_logger.start_stage(agent_name)
         
         plan = claim_store.data.get("research_plan", {})
-        claims = claim_store.data.get("claims", [])
+        claims = claim_store.get_active_claims()
+        core_thesis = claim_store.data.get("core_thesis") or plan.get("thesis", "")
         
         total_tokens_in = 0
         total_tokens_out = 0
@@ -117,6 +122,7 @@ class WriterAgent(BaseAgent):
         # 1. Generate blogpost.md
         run_logger.info(agent_name, "Generating blogpost.md (marketing rewrite)")
         self.config.system_instructions = self.blog_template.format(
+            core_thesis=core_thesis,
             research_plan=plan,
             claims=claims,
             writing_style=self.writing_style
@@ -135,6 +141,7 @@ class WriterAgent(BaseAgent):
         # 2. Generate linkedin_post.md
         run_logger.info(agent_name, "Generating linkedin_post.md (marketing rewrite)")
         self.config.system_instructions = self.linkedin_template.format(
+            core_thesis=core_thesis,
             research_plan=plan,
             claims=claims,
             writing_style=self.writing_style

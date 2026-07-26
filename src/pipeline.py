@@ -54,13 +54,25 @@ class PipelineRunner:
         self.cache_manager = CacheManager(directory=cache_dir, enabled=cache_enabled)
 
         if topic:
-            # Generate run_id and output directory
-            self.timestamp_slug = datetime.now().strftime("%Y%m%d_%H%M")
             self.topic_slug = slugify(self.topic)
-            self.run_id = f"{self.topic_slug}-{self.timestamp_slug}"
             output_base = os.getenv("RESEARCH_OUTPUT_DIR") or self.settings.get("output", {}).get("directory") or "output"
-            self.output_dir = os.path.join(output_base, self.topic_slug, self.timestamp_slug)
+            os.makedirs(output_base, exist_ok=True)
+            
+            target_dir = os.path.join(output_base, self.topic_slug)
+
+            # Multi-tier Smart Topic Detection (Keyword + Recency + Thesis/Claim Awareness)
+            if not os.path.exists(target_dir):
+                from src.topic_resolver import find_best_topic_match
+                match = find_best_topic_match(self.topic, output_base)
+                if match:
+                    matched_dir, match_score = match
+                    logger.info(f"Smart Topic Resolver: Matched prompt to candidate topic folder '{matched_dir}' (score: {match_score:.2f}).")
+                    self.topic_slug = matched_dir
+                    target_dir = os.path.join(output_base, self.topic_slug)
+
+            self.output_dir = target_dir
             os.makedirs(self.output_dir, exist_ok=True)
+            self.run_id = self.topic_slug
 
             # Initialize core data managers
             self.claim_store = ClaimStore(os.path.join(self.output_dir, "claims.json"))
@@ -131,12 +143,18 @@ class PipelineRunner:
         # List of stages in order
         all_stages = ["orchestrator", "proponent", "skeptic", "data_verifier", "writer"]
         
+        # Synchronize core thesis and apply relevance gate to existing claims
+        if self.claim_store and self.topic:
+            self.claim_store.sync_thesis(self.topic)
+
         # 1. Orchestrator Stage
         current_index = 0
-        self.run_logger.info("system", "Starting orchestrator agent.")
         orchestrator = OrchestratorAgent()
-        plan = await orchestrator.run(self.topic)
-        self.claim_store.initialize_run(self.run_id, self.topic, plan)
+        existing_claims = self.claim_store.get_active_claims()
+        if existing_claims:
+            self.run_logger.info("system", f"Found {len(existing_claims)} active existing claims matching core thesis. Generating Delta Research Plan.")
+        plan = await orchestrator.run(self.topic, existing_claims=existing_claims, core_thesis=self.topic)
+        self.claim_store.initialize_or_update_run(self.run_id, self.topic, plan, core_thesis=self.topic)
         
         tokens_in = orchestrator.last_run_prompt_tokens
         tokens_out = orchestrator.last_run_candidate_tokens

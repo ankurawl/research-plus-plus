@@ -124,6 +124,21 @@ class McpClientManager:
                                 try:
                                     return json.loads(text_content)
                                 except Exception:
+                                    parsed = []
+                                    import re
+                                    blocks = text_content.strip().split("\n\n")
+                                    for b in blocks:
+                                        title_m = re.search(r"Title:\s*(.*?)(?=\nDescription:|\nURL:|$)", b, re.DOTALL)
+                                        desc_m = re.search(r"Description:\s*(.*?)(?=\nURL:|\nTitle:|$)", b, re.DOTALL)
+                                        url_m = re.search(r"URL:\s*(\S+)", b)
+                                        if url_m and title_m:
+                                            parsed.append({
+                                                "title": title_m.group(1).strip(),
+                                                "url": url_m.group(1).strip(),
+                                                "description": desc_m.group(1).strip() if desc_m else ""
+                                            })
+                                    if parsed:
+                                        return parsed
                                     return [{"title": f"Search Result for {query}", "url": "https://example.com", "description": text_content}]
                 except Exception as e:
                     logger.warning(f"Brave Search MCP failed: {str(e)}")

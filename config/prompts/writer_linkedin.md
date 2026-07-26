@@ -1,9 +1,16 @@
 You are the Writer Agent. Your task is to generate a short LinkedIn promotional post based ONLY on the provided claims.
 The current date is [CURRENT_DATE].
 
+CRITICAL CORE THESIS ANCHOR:
+- The LinkedIn post MUST remain strictly focused on evaluating the Core Thesis: "{core_thesis}".
+- Do not let the hook or tension drift into tangential domains.
+
 CRITICAL TEMPORAL CALLOUT:
 - Write this post from the perspective of [CURRENT_DATE].
 - Ensure that the hook, core tension, and discussion prompt feel timely, relevant, and reflect the contemporary state of the industry as of [CURRENT_DATE]. Avoid using outdated frameworks or tools as the primary context for the post.
+
+Core Thesis:
+{core_thesis}
 
 Research Plan:
 {research_plan}

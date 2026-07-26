@@ -27,20 +27,61 @@ class ClaimStore:
             with open(self.filepath, "w", encoding="utf-8") as f:
                 json.dump(self.data, f, indent=2, ensure_ascii=False)
 
-    def initialize_run(self, run_id: str, topic: str, research_plan: Dict[str, Any]):
+    def initialize_run(self, run_id: str, topic: str, research_plan: Dict[str, Any], core_thesis: Optional[str] = None):
         self.data["run_id"] = run_id
         self.data["topic"] = topic
+        self.data["core_thesis"] = core_thesis or research_plan.get("thesis", topic)
         self.data["research_plan"] = research_plan
         self.data["created_at"] = datetime.now().isoformat()
         self.data["claims"] = []
         self.data["inaccessible_sources"] = []
         self.save()
 
+    def initialize_or_update_run(self, run_id: str, topic: str, research_plan: Dict[str, Any], core_thesis: Optional[str] = None):
+        self.data["run_id"] = run_id
+        self.data["topic"] = topic
+        self.data["core_thesis"] = core_thesis or research_plan.get("thesis", topic)
+        self.data["research_plan"] = research_plan
+        if not self.data.get("created_at"):
+            self.data["created_at"] = datetime.now().isoformat()
+        if "claims" not in self.data:
+            self.data["claims"] = []
+        if "inaccessible_sources" not in self.data:
+            self.data["inaccessible_sources"] = []
+        self.save()
+
+    def sync_thesis(self, new_thesis: str):
+        """
+        Synchronizes the core thesis. If a new thesis is supplied that differs from 
+        the existing thesis, filter out claims that do not align with the new thesis.
+        """
+        existing_thesis = self.data.get("core_thesis") or self.data.get("research_plan", {}).get("thesis", "")
+        self.data["core_thesis"] = new_thesis
+        
+        if existing_thesis and existing_thesis.strip().lower() != new_thesis.strip().lower():
+            from src.topic_resolver import extract_keywords
+            new_kw = extract_keywords(new_thesis)
+            if new_kw:
+                for claim in self.data.get("claims", []):
+                    claim_kw = extract_keywords(claim.get("text", ""))
+                    overlap = len(new_kw & claim_kw)
+                    if overlap == 0 and claim.get("verification_status") != "out_of_scope":
+                        claim["verification_status"] = "out_of_scope"
+                        claim["verifier_note"] = f"Marked out_of_scope due to core thesis shift to: {new_thesis}"
+        self.save()
+
+    def get_active_claims(self) -> List[Dict[str, Any]]:
+        return [c for c in self.data.get("claims", []) if c.get("verification_status") != "out_of_scope"]
+
     def add_claim(self, text: str, source_url: str, source_title: str, source_tier: int, 
                   as_of_date: str, submitted_by: str, claim_type: str) -> str:
         assert submitted_by in ["proponent", "skeptic"], f"Invalid submitted_by: {submitted_by}"
         assert claim_type in ["quantitative", "qualitative"], f"Invalid claim_type: {claim_type}"
         
+        for existing in self.data.get("claims", []):
+            if existing.get("text", "").strip().lower() == text.strip().lower():
+                return existing.get("id", "")
+
         from src.source_tier import determine_source_tier
         source_tier = determine_source_tier(source_url, source_tier)
         assert source_tier in [1, 2, 3], f"Invalid source_tier: {source_tier}"
@@ -65,7 +106,7 @@ class ClaimStore:
 
     def update_verification(self, claim_id: str, status: str, note: Optional[str] = None, 
                             authoritative_value: Optional[Any] = None) -> bool:
-        assert status in ["verified", "corrected", "unverifiable", "contradicted", "pending"], \
+        assert status in ["verified", "corrected", "unverifiable", "contradicted", "pending", "out_of_scope"], \
             f"Invalid verification status: {status}"
         for claim in self.data["claims"]:
             if claim["id"] == claim_id:
@@ -85,3 +126,4 @@ class ClaimStore:
         }
         self.data["inaccessible_sources"].append(source)
         self.save()
+
