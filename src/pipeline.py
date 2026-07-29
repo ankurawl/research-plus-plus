@@ -15,6 +15,7 @@ from src.agents.proponent import ProponentAgent
 from src.agents.skeptic import SkepticAgent
 from src.agents.data_verifier import DataVerifierAgent
 from src.agents.writer import WriterAgent
+from src.agents.image_generator import ImageGeneratorAgent
 
 logger = logging.getLogger("research-plus")
 
@@ -224,8 +225,28 @@ class PipelineRunner:
         await self.run_writer()
         self.stages_completed.append("writer")
         
-        # Finalize log
         self.run_logger.finalize("completed", self.claim_store)
+
+    async def generate_image_options(self, output_dir: Optional[str] = None) -> List[dict]:
+        target_dir = output_dir or self.output_dir
+        if not target_dir or not os.path.exists(target_dir):
+            raise FileNotFoundError(f"Target output directory '{target_dir}' does not exist.")
+
+        blog_path = os.path.join(target_dir, "blogpost.md")
+        blog_content = ""
+        if os.path.exists(blog_path):
+            with open(blog_path, "r", encoding="utf-8") as f:
+                blog_content = f.read()
+
+        agent = ImageGeneratorAgent()
+        topic = self.topic or "Software Engineering and Build vs Buy"
+        concepts = await agent.create_image_prompts(topic, blog_content)
+        return concepts
+
+    @staticmethod
+    def approve_blog_image(output_dir: str, selected_image: str) -> str:
+        return ImageGeneratorAgent.attach_approved_image(output_dir, selected_image)
+
 
     async def run_writer(self):
         self.run_logger.info("system", "Starting writer agent.")

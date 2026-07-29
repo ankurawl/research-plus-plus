@@ -28,9 +28,21 @@ Do NOT hallucinate or extrapolate.
 Strictly adhere to the provided Writing Style Guide above.
 
 Format constraints:
-- Use inline hyperlinks for citations pointing directly to the source URLs of the claims.
-- Do not use footnotes.
-- Structure with headings, subheadings, and bullet points.
+- Must begin with a Jekyll front-matter metadata block at the top of the file:
+---
+layout: single
+title: "[Descriptive Article Title]"
+date: [CURRENT_DATE] 10:10:10 -0500
+categories: [technology, ...]
+tags: [...]
+excerpt: "[1-2 sentence summary of the post]"
+---
+- Use inline hyperlinks for citations pointing directly to the source URLs of the claims in the body text where appropriate.
+- Do not use footnotes in the body text.
+- Structure with headings (`# Title`, `## Subheading`), paragraphs, and bullet points.
+- ALWAYS append a `## Sources` section at the very end of the post, preceded by a horizontal rule `---`.
+- Under `## Sources`, list all referenced primary sources as a numbered list with direct markdown links in the format:
+1. [Source Title](URL), Author/Publisher (Optional Date)
 
 Do not include any preambles or chat conversational filler. Return only the blog post content.
 

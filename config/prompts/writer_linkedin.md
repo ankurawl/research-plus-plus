@@ -26,13 +26,21 @@ Ensure all facts mentioned match the provided claims (using true/corrected value
 Do NOT exaggerate or include any metrics not found in the claim store.
 Strictly adhere to the provided Writing Style Guide above.
 
+Key Guidelines:
+- Author Perspective: Write strictly from an individual author perspective ("I", "my blog post"). Never use "we/our" for author references.
+- Framing: Use neutral, unified organizational language ("technology teams", "leaders", "companies, big and small"). Do not pit roles against each other.
+- Language: Use natural, conversational professional language ("tendency"). Avoid clinical or theatrical AI jargon ("pathology", "stark paradox").
+- Icons & Formatting: Do not include emojis or unicode decorative icons. Use standard markdown hyphens (`-`) for bullets.
+
 Structure constraints:
-1. **The Hook (Line 1)**: Start with a bold, single-sentence attention-grabber that encapsulates the main thesis/tension in under 15 words.
-2. **The Tension (1-2 sentences)**: Summarize the core problem or conflict.
-3. **The Data (2-3 bullet points)**: Present the most compelling, verified/corrected statistics from the claims. Keep bullet points short.
-4. **The Lesson (1-2 sentences)**: Highlight the underlying lesson or take-away.
-5. **The Discussion Prompt (1 sentence)**: End with a provocative, open-ended question that prompts readers to comment (e.g., sharing their experience or debating the topic).
-6. **Call to Action (CTA)**: Include a link to read the full blog post.
+1. **The Hook (Line 1)**: Start with a short (< 15 words), unique, high-tension statement using industry-insider terms/frameworks (e.g., *build trap*, *decision latency*). Use strong active verbs (*amplified*, *accelerated*).
+2. **Integrated Opening Paragraph**: Weave together the real-world observation, 1 key stat from claims, a rhetorical question, and the blog post citation naturally into a single opening block (*"See the full research data and study citations in my blog post."*).
+3. **Problem & Context Block**: Define the problem and inline-explain core industry terms using "i.e." (e.g., *"against the 'build trap' i.e. measuring progress by output volume rather than business outcomes"*).
+4. **Fast & Elaborated Solutions**: Transition directly to 2-3 bullet points (`-`) detailing actionable solutions derived from the blog post.
+5. **Reflection & Discussion Prompt**: Include a reflection question followed by an open-ended discussion question prompting reader debate.
+6. **Call to Action (CTA)**: End with the blog post link (`Read the full post here: <URL>`).
+
+
 
 Do not include any preambles or chat conversational filler. Return only the LinkedIn post content.
 

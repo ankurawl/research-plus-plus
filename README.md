@@ -144,6 +144,18 @@ If you already completed a research run and want to refine the blog or LinkedIn 
 python -m src.main --rewrite-marketing "output/your-topic-folder/timestamp"
 ```
 
+### 4. Blog Post Header Image Generation & Review Step
+Generate image draft options for review without attaching them to the blog post directly:
+```bash
+python -m src.main --generate-images "output/your-topic-folder/timestamp"
+```
+
+After reviewing the generated image options in the research output folder, attach the approved image option to `blogpost.md`:
+```bash
+python -m src.main --approve-image "header_option_1.png" --output-dir "output/your-topic-folder/timestamp"
+```
+
+
 ---
 
 ## Running Tests

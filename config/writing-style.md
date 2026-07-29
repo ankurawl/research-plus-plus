@@ -18,8 +18,15 @@ Do not use these words or patterns under any circumstances:
 * **Vary Paragraph Lengths**: Do not write paragraphs of uniform length. Use single-sentence paragraphs for emphasis, and longer paragraphs for explanation.
 * **Tier 3 Source Reference Limit**: Do not refer to or cite the same parent website/source (e.g., the same domain or blog site) more than once in the blog post or the LinkedIn post if that source is classified as a Tier 3 source (e.g., individual blogs, forums, non-reputable websites, speculative articles, social media sites, etc.).
 * **LinkedIn Specific Style**: 
-  * **The Hook Line**: Start with a bold, high-tension statement summarizing the thesis (e.g., *"AI made code cheap, but it's making product failure expensive."*). Avoid generic questions or hype words.
-  * **Punchy Pacing**: Keep sentences short and direct (typically under 15 words). Use strong, active verbs. Avoid qualifiers, fluff, and passive phrasing.
-  * **No Spaced-Out Slop**: Use standard paragraphs and bullet points, not double-spaced single-sentence lines.
-  * **Engagement Stimulus**: Always end with a provocative, open-ended question designed to spark debate or comments.
-  * **Emojis**: Limit emoji usage to a maximum of 1 or 2 total. Do not end bullets with emojis.
+  * **Author Perspective**: Write strictly from an individual author/researcher perspective ("I", "my analysis"). Do not use collective "we/our" framing when referencing the post author's research or writing.
+  * **The Hook Line**: Start with a short (< 15 words), unique, high-tension statement using industry-insider terms and frameworks (e.g., *build trap*, *decision latency*, *developer velocity*). Use strong active verbs (*amplified*, *accelerated*). Avoid generic or cliché statements.
+  * **Integrated Opening Narrative**: Weave the real-world observation, 1 key stat, a rhetorical question, and the blog post citation naturally into a single opening paragraph (e.g., *"Technology teams all over are setting all-time productivity records... Are they seeing an equivalent impact...? See the full research data and study citations in my blog post."*).
+  * **Inline Term Definitions**: Define core industry terms naturally inline using "i.e." or concise phrases (e.g., *"the 'build trap' i.e. measuring progress by output volume rather than business outcomes"*).
+  * **Everyday Professional Language**: Avoid overly dramatic or clinical LLM jargon (e.g., *pathology*, *stark paradox*). Use clear, conversational professional language (*tendency*, *companies, big and small*).
+  * **Unified Framing**: Avoid pitting functional disciplines or departments against each other (e.g., engineering vs. product). Use unified organizational terms like *teams*, *software organizations*, and *leaders*.
+  * **Fast & Elaborated Takeaways**: Transition quickly to actionable takeaways. Elaborate on 2-3 specific solutions derived from the blog post using simple hyphens (`-`).
+  * **No Emojis or Decorative Icons**: Do not use inline emojis (e.g. 🎯, 🚀) or special unicode bullet characters (e.g. •). Use clean, standard markdown hyphens (`-`) for lists.
+  * **Punchy Pacing**: Keep sentences short and direct (typically under 15 words). Avoid qualifiers, fluff, and passive phrasing.
+  * **Engagement Stimulus**: End with a reflection question and an open-ended discussion prompt designed to spark industry conversation.
+
+
