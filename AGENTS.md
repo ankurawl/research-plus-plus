@@ -42,3 +42,17 @@ After executing the pipeline:
 1. Verify that all output files (`detailed_report.md`, `blogpost.md`, `linkedin_post.md`, `claims.json`, `run_log.json`) were successfully generated under `output/<topic-slug>/`.
 2. Present a synthesis of the findings to the user.
 3. **Provide clickable markdown file links** to all generated artifact files in `output/<topic-slug>/` using the `file://` scheme.
+
+---
+
+## 4. Git & Branching Workflow Guidelines
+
+1. **Never Make Direct Changes to `main` Branch:**
+   - Always create and switch to a dedicated feature/working branch (e.g., `feature/...`, `fix/...`) before making code, documentation, or rule modifications, unless already working on a non-main branch. Avoid modifying `main` directly to prevent corrupting the primary branch.
+2. **Periodic Commits & Quality Commit Messages:**
+   - Make regular git commits from time to time during development to maintain clear version control history in the working branch.
+   - Always write appropriate, clear, and descriptive commit messages for every commit.
+3. **Merging Protocol & User Confirmation:**
+   - When work reaches a logical milestone (e.g., a feature is fully built, a bug is completely fixed, or updates are finalized), suggest merging the branch into `main` to the user.
+   - **Do NOT merge into `main` without explicit user confirmation and approval.**
+
