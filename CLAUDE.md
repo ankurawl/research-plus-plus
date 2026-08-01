@@ -13,6 +13,8 @@ Refer to [AGENTS.md](file:///home/agag/Documents/research-plus/AGENTS.md) for fu
    - Never make changes directly to `main`; always work on a dedicated branch.
    - Make periodic commits with proper, clear commit messages.
    - Suggest merging to `main` upon reaching logical work completion, but **never merge without explicit user confirmation**.
+   - Push changes to remote repository (e.g. GitHub) when requested by user or after merging to `main`.
+
 4. **Outputs to verify and link:**
    - `output/<topic-slug>/detailed_report.md`
    - `output/<topic-slug>/blogpost.md`

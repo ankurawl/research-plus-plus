@@ -55,4 +55,7 @@ After executing the pipeline:
 3. **Merging Protocol & User Confirmation:**
    - When work reaches a logical milestone (e.g., a feature is fully built, a bug is completely fixed, or updates are finalized), suggest merging the branch into `main` to the user.
    - **Do NOT merge into `main` without explicit user confirmation and approval.**
+4. **Pushing Changes to Remote Repository:**
+   - Always push commits and updates to the remote repository (e.g. GitHub) when instructed by the user or upon finalizing/merging work into `main`.
+
 
