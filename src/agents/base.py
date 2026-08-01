@@ -106,43 +106,56 @@ class BaseAgent:
             # Fallback to agy CLI print mode
             full_prompt = f"System Instructions:\n{self.config.system_instructions}\n\nUser Prompt:\n{prompt}"
             
-            max_retries = 3
-            for attempt in range(max_retries):
-                proc = await asyncio.create_subprocess_exec(
-                    "agy", "--dangerously-skip-permissions", "--print", full_prompt,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE
-                )
-                stdout, stderr = await proc.communicate()
-                stderr_text = stderr.decode("utf-8").strip()
-                stdout_text = stdout.decode("utf-8").strip()
+            import tempfile
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".txt", delete=False) as tf:
+                tf.write(full_prompt)
+                temp_prompt_path = tf.name
+
+            try:
+                max_retries = 3
+                stderr_text = ""
+                for attempt in range(max_retries):
+                    proc = await asyncio.create_subprocess_exec(
+                        "agy", "--dangerously-skip-permissions", "--print", f"@{temp_prompt_path}",
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE
+                    )
+                    stdout, stderr = await proc.communicate()
+                    stderr_text = stderr.decode("utf-8").strip()
+                    stdout_text = stdout.decode("utf-8").strip()
+                    
+                    logger.info(f"Fallback agy (attempt {attempt+1}/{max_retries}) exit code: {proc.returncode}, stdout: {len(stdout_text)} bytes, stderr: {stderr_text}")
+                    
+                    if proc.returncode == 0:
+                        result_text = stdout_text
+                        # Mock token usage stats for fallback
+                        self.last_run_prompt_tokens = len(full_prompt) // 4
+                        self.last_run_candidate_tokens = len(result_text) // 4
+                        return result_text
+                    
+                    # Check if this is a quota error — parse out reset time if present
+                    if "quota" in stderr_text.lower() or "Individual quota reached" in stderr_text:
+                        reset_match = re.search(r"Resets in (\S+)", stderr_text)
+                        reset_str = reset_match.group(1) if reset_match else "unknown"
+                        raise QuotaExceededError(
+                            f"AGY quota limit reached. Resets in {reset_str}."
+                        ) from e
+                    
+                    # If timeout or transient error, wait and retry
+                    if attempt < max_retries - 1:
+                        logger.warning(f"Fallback agy failed with code {proc.returncode}, error: {stderr_text}. Retrying in 5 seconds...")
+                        await asyncio.sleep(5)
+                        continue
                 
-                logger.info(f"Fallback agy (attempt {attempt+1}/{max_retries}) exit code: {proc.returncode}, stdout: {len(stdout_text)} bytes, stderr: {stderr_text}")
-                
-                if proc.returncode == 0:
-                    result_text = stdout_text
-                    # Mock token usage stats for fallback
-                    self.last_run_prompt_tokens = len(full_prompt) // 4
-                    self.last_run_candidate_tokens = len(result_text) // 4
-                    return result_text
-                
-                # Check if this is a quota error — parse out reset time if present
-                if "quota" in stderr_text.lower() or "Individual quota reached" in stderr_text:
-                    reset_match = re.search(r"Resets in (\S+)", stderr_text)
-                    reset_str = reset_match.group(1) if reset_match else "unknown"
-                    raise QuotaExceededError(
-                        f"AGY quota limit reached. Resets in {reset_str}."
-                    ) from e
-                
-                # If timeout or transient error, wait and retry
-                if attempt < max_retries - 1:
-                    logger.warning(f"Fallback agy failed with code {proc.returncode}, error: {stderr_text}. Retrying in 5 seconds...")
-                    await asyncio.sleep(5)
-                    continue
-            
-            raise RuntimeError(
-                f"Agent generation failed after {max_retries} attempts: {str(e)}. Last fallback stderr: {stderr_text}"
-            ) from e
+                raise RuntimeError(
+                    f"Agent generation failed after {max_retries} attempts: {str(e)}. Last fallback stderr: {stderr_text}"
+                ) from e
+            finally:
+                if os.path.exists(temp_prompt_path):
+                    try:
+                        os.remove(temp_prompt_path)
+                    except Exception:
+                        pass
 
     async def _generate_mock(self, prompt: str) -> str:
         import json

@@ -180,6 +180,7 @@ This project is built **iteratively**. The approach is:
 
 ## Key Project Documents
 
+*   [AI Agent Guidelines](AGENTS.md): Mandatory workflow guidelines for AI assistants/agents running research tasks in this repo.
 *   [Phase 1 Implementation Plan](planning-docs/phase1-plan.md): Detailed specification for Phase 1 code-generation and agent design.
 *   [Phase 1 Tasks Checklist](planning-docs/phase1-tasks.md): Step-by-step implementation tasks and dependencies.
 *   [Implementation Plan (v3)](planning-docs/draft-plan-v3.md): Current simplified active plan focusing on iterative development, Phase 1 MVP, and diagnostic run logging.

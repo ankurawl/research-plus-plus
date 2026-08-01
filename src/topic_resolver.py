@@ -26,7 +26,11 @@ def extract_keywords(text: str) -> set:
         "the", "a", "an", "and", "or", "in", "on", "of", "to", "for", "with", 
         "is", "are", "was", "were", "this", "that", "it", "by", "as", "at", 
         "from", "more", "than", "has", "have", "had", "we", "need", "our", "us",
-        "about", "how", "what", "why", "when", "where", "can", "should", "does"
+        "about", "how", "what", "why", "when", "where", "can", "should", "does",
+        # Domain-generic stop words to prevent false positive collisions
+        "ai", "technology", "technologies", "software", "system", "systems", 
+        "industry", "data", "analysis", "report", "research", "new", "future", 
+        "overview", "study", "impact", "trends", "development", "build"
     }
     words = set(re.findall(r'\w+', text.lower()))
     return words - stop_words
@@ -34,7 +38,7 @@ def extract_keywords(text: str) -> set:
 def find_best_topic_match(new_topic: str, output_base: str) -> Optional[Tuple[str, float]]:
     """
     Finds the best matching existing topic directory based on:
-    1. Keyword & Semantic Overlap
+    1. Specific Keyword & Semantic Overlap (using Jaccard Similarity)
     2. Recency of modification
     3. Claims & Thesis similarity
     Returns (directory_name, composite_score) if a confident candidate exists, else None.
@@ -43,7 +47,7 @@ def find_best_topic_match(new_topic: str, output_base: str) -> Optional[Tuple[st
         return None
 
     new_keywords = extract_keywords(new_topic)
-    if not new_keywords:
+    if not new_keywords or len(new_keywords) < 2:
         return None
 
     candidates: List[Dict[str, Any]] = []
@@ -71,13 +75,19 @@ def find_best_topic_match(new_topic: str, output_base: str) -> Optional[Tuple[st
             except Exception:
                 pass
 
-            overlap = len(new_keywords & folder_keywords)
-            if overlap >= 2:
-                # Composite score balances keyword overlap density and recency
-                composite_score = overlap * recency
+            intersection = new_keywords & folder_keywords
+            union = new_keywords | folder_keywords
+            jaccard = len(intersection) / len(union) if union else 0.0
+            
+            overlap_count = len(intersection)
+
+            if overlap_count >= 3 and jaccard >= 0.35:
+                # Composite score balances Jaccard similarity and recency
+                composite_score = jaccard * 2.0 * recency
                 candidates.append({
                     "dir_name": item,
-                    "overlap": overlap,
+                    "overlap": overlap_count,
+                    "jaccard": jaccard,
                     "recency": recency,
                     "score": composite_score,
                     "thesis": existing_thesis
@@ -89,8 +99,8 @@ def find_best_topic_match(new_topic: str, output_base: str) -> Optional[Tuple[st
     candidates.sort(key=lambda c: c["score"], reverse=True)
     best = candidates[0]
     
-    # Require minimum thresholds: at least 2 keyword overlaps and composite score >= 1.0
-    if best["overlap"] >= 2 and best["score"] >= 0.5:
+    # Require strict thresholds: at least 3 specific keyword overlaps and Jaccard >= 0.35
+    if best["overlap"] >= 3 and best["jaccard"] >= 0.35 and best["score"] >= 0.5:
         return (best["dir_name"], best["score"])
 
     return None
