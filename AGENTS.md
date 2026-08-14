@@ -58,4 +58,26 @@ After executing the pipeline:
 4. **Pushing Changes to Remote Repository:**
    - Always push commits and updates to the remote repository (e.g. GitHub) when instructed by the user or upon finalizing/merging work into `main`.
 
+---
+
+## 5. Article Narrative & Storytelling Rules
+
+When generating or editing `blogpost.md` and `linkedin_post.md`:
+
+1. **Blog Post Structure (`blogpost.md`)**:
+   - **Beginning**: Hook the reader with an engaging story, historical anecdote, real-world example, or historical fact setting up the core thesis.
+   - **Middle**: Retain deep, rigorous, evidence-based research analysis, including case studies, quantitative metrics, and claims.
+   - **End**: Provide a clear conclusion, strategic recommendations/next steps for industry leaders, and what to expect in the coming years.
+
+2. **LinkedIn Post Structure (`linkedin_post.md`)**:
+   - **Top Line Hook**: Include a one-line catchy title, phrase, sentence, or question on top to grab attention.
+   - **Beginning (Story)**: Focus heavily on an engaging story, historical fact/anecdote, or real-world example to attract readers.
+   - **Middle (Analysis)**: Synthesize research findings into a single, concise analytical paragraph.
+   - **End (Conclusion & CTA)**: Conclude with key takeaways (`-`), a reflection/discussion prompt, and a link to the full blog post.
+
+3. **Strict Punctuation Rule**:
+   - **NEVER use em-dashes (`—` or `--`)** in generated content. Use commas, colons, or parenthetical structures instead.
+
+
+
 

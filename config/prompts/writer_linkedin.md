@@ -31,14 +31,13 @@ Key Guidelines:
 - Framing: Use neutral, unified organizational language ("technology teams", "leaders", "companies, big and small"). Do not pit roles against each other.
 - Language: Use natural, conversational professional language ("tendency"). Avoid clinical or theatrical AI jargon ("pathology", "stark paradox").
 - Icons & Formatting: Do not include emojis or unicode decorative icons. Use standard markdown hyphens (`-`) for bullets.
+- Strict Punctuation Rule: NEVER use em-dashes (`—` or `--`) under any circumstances. Use commas, colons, or parentheses instead.
 
 Structure constraints:
-1. **The Hook (Line 1)**: Start with a short (< 15 words), unique, high-tension statement using industry-insider terms/frameworks (e.g., *build trap*, *decision latency*). Use strong active verbs (*amplified*, *accelerated*).
-2. **Integrated Opening Paragraph**: Weave together the real-world observation, 1 key stat from claims, a rhetorical question, and the blog post citation naturally into a single opening block (*"See the full research data and study citations in my blog post."*).
-3. **Problem & Context Block**: Define the problem and inline-explain core industry terms using "i.e." (e.g., *"against the 'build trap' i.e. measuring progress by output volume rather than business outcomes"*).
-4. **Fast & Elaborated Solutions**: Transition directly to 2-3 bullet points (`-`) detailing actionable solutions derived from the blog post.
-5. **Reflection & Discussion Prompt**: Include a reflection question followed by an open-ended discussion question prompting reader debate.
-6. **Call to Action (CTA)**: End with the blog post link (`Read the full post here: <URL>`).
+1. **Top Line Hook**: Start at the very top with a single, catchy, high-impact one-line title, phrase, sentence, or question to immediately grab attention.
+2. **Beginning (The Story)**: Focus on a compelling narrative beginning (historical story, anecdote, real-world example, or historical fact) to hook readers before moving into the data.
+3. **Middle (Concise Analysis)**: Synthesize the primary research findings and data points into a single, concise, high-impact paragraph.
+4. **End (Conclusion & CTA)**: Conclude with 2-3 actionable bullet takeaways (`-`), a reflection/discussion question for readers, and the blog post link (`Read the full research report and case studies here: https://ankur-aggarwal.com/...`).
 
 
 
