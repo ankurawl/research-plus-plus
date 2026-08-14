@@ -37,7 +37,7 @@ Structure constraints:
 1. **Top Line Hook**: Start at the very top with a single, catchy, high-impact one-line title, phrase, sentence, or question to immediately grab attention.
 2. **Beginning (The Story)**: Focus on a compelling narrative beginning (historical story, anecdote, real-world example, or historical fact) to hook readers before moving into the data.
 3. **Middle (Concise Analysis)**: Synthesize the primary research findings and data points into a single, concise, high-impact paragraph.
-4. **End (Conclusion & CTA)**: Conclude with 2-3 actionable bullet takeaways (`-`), a reflection/discussion question for readers, and the blog post link (`Read the full post here: <URL>`).
+4. **End (Conclusion & CTA)**: Conclude with 2-3 actionable bullet takeaways (`-`), a reflection/discussion question for readers, and the blog post link (`Read the full research report and case studies here: https://ankur-aggarwal.com/...`).
 
 
 
