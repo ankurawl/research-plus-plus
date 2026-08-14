@@ -22,10 +22,15 @@ Claims:
 Writing Style Guide:
 {writing_style}
 
-Write an engaging, conversational article of 1000-2500 words optimized for a tech-savvy audience.
+Write an engaging, highly readable article of 1000-2500 words optimized for a tech-savvy audience.
 Use ONLY facts and data points present in the provided claims (using their true/corrected value where applicable).
 Do NOT hallucinate or extrapolate.
 Strictly adhere to the provided Writing Style Guide above.
+
+Mandatory 3-Part Narrative Story Structure:
+1. **Beginning (The Hook & Story)**: Start with an engaging story, historical anecdote, compelling real-world example, or historical fact that sets up the central narrative tension before introducing the main core thesis.
+2. **Middle (Deep Analysis)**: Present all rigorous research findings, company case studies, metrics, and empirical data from the claims to analyze why the phenomenon occurs.
+3. **End (Conclusion & Roadmap)**: Synthesize findings into clear, actionable conclusions, strategic next steps for industry leaders, and what to expect in the coming years.
 
 Format constraints:
 - Must begin with a Jekyll front-matter metadata block at the top of the file:
