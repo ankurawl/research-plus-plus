@@ -75,5 +75,9 @@ When generating or editing `blogpost.md` and `linkedin_post.md`:
    - **Middle (Analysis)**: Synthesize research findings into a single, concise analytical paragraph.
    - **End (Conclusion & CTA)**: Conclude with key takeaways (`-`), a reflection/discussion prompt, and a link to the full blog post.
 
+3. **Strict Punctuation Rule**:
+   - **NEVER use em-dashes (`—` or `--`)** in generated content. Use commas, colons, or parenthetical structures instead.
+
+
 
 

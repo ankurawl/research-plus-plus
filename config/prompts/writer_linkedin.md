@@ -31,6 +31,7 @@ Key Guidelines:
 - Framing: Use neutral, unified organizational language ("technology teams", "leaders", "companies, big and small"). Do not pit roles against each other.
 - Language: Use natural, conversational professional language ("tendency"). Avoid clinical or theatrical AI jargon ("pathology", "stark paradox").
 - Icons & Formatting: Do not include emojis or unicode decorative icons. Use standard markdown hyphens (`-`) for bullets.
+- Strict Punctuation Rule: NEVER use em-dashes (`—` or `--`) under any circumstances. Use commas, colons, or parentheses instead.
 
 Structure constraints:
 1. **Top Line Hook**: Start at the very top with a single, catchy, high-impact one-line title, phrase, sentence, or question to immediately grab attention.
